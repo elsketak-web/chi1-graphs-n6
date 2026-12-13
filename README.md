@@ -24,13 +24,7 @@ ark-conjecture-6-vertices/
 Python 3.10+ is recommended. Install the core dependencies for enumeration and graph operations:
 
 ```bash
-pip install networkx ortools
-```
-
-Optional package for running the Jupyter notebooks:
-
-```bash
-pip install jupyter
+pip install networkx ortools pandas matplotlib jupyter
 ```
 
 > **Note:** `catalogViewer.py` uses only the Python standard library (`tkinter`, `json`, `gzip`, `math`, `pathlib`) and runs on Windows, macOS, and Linux without additional packages.
