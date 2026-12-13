@@ -82,6 +82,8 @@ class CatalogViewerApp(tk.Tk):
         self.by_index: dict[int, tuple[int, int, int, tuple[int, ...], str]] = {}
         self.filtered: list[tuple[int, int, int, tuple[int, ...], str]] = []
         self.filtered_pos: dict[int, int] = {}
+        self.sort_col: str = "index"
+        self.sort_desc: bool = False
 
         self.page: int = 0
         self.current_record: tuple[int, int, int, tuple[int, ...], str] | None = None
@@ -178,7 +180,11 @@ class CatalogViewerApp(tk.Tk):
             ("n_inc", "#Graphs", 68),
         ]
         for col_id, label, width in headings:
-            self.tree.heading(col_id, text=label)
+            self.tree.heading(
+                col_id,
+                text=label,
+                command=lambda c=col_id: self._on_sort_column(c),
+            )
             self.tree.column(col_id, width=width, anchor=tk.E)
 
         tree_scroll = ttk.Scrollbar(tree_frame, orient=tk.VERTICAL, command=self.tree.yview)
@@ -360,7 +366,7 @@ class CatalogViewerApp(tk.Tk):
             result.append(rec)
 
         self.filtered = result
-        self.filtered_pos = {rec[0]: pos for pos, rec in enumerate(result)}
+        self._sort_filtered()
         self.match_count_var.set(f"{len(result):,} matches")
         self._go_page(0)
 
@@ -375,7 +381,55 @@ class CatalogViewerApp(tk.Tk):
         self.self_dual_var.set(False)
         self.contains_var.set("")
         self.maximal_var.set("")
+        self.sort_col = "index"
+        self.sort_desc = False
+        self._update_heading_indicators()
         self._apply_filters()
+
+    def _on_sort_column(self, col_id: str) -> None:
+        if self.sort_col == col_id:
+            self.sort_desc = not self.sort_desc
+        else:
+            self.sort_col = col_id
+            self.sort_desc = False
+
+        self._update_heading_indicators()
+        self._sort_filtered()
+
+        if self.current_record is not None and self.current_record[0] in self.filtered_pos:
+            self._jump_to_index(self.current_record[0])
+        else:
+            self._go_page(0)
+
+    def _update_heading_indicators(self) -> None:
+        labels = {
+            "index": "Index",
+            "dim": "Dim",
+            "dual": "Dual #",
+            "n_max": "#Max",
+            "n_inc": "#Graphs",
+        }
+        arrow = " ▼" if self.sort_desc else " ▲"
+        for col_id, base_label in labels.items():
+            text = f"{base_label}{arrow}" if col_id == self.sort_col else base_label
+            self.tree.heading(col_id, text=text)
+
+    def _sort_filtered(self) -> None:
+        col = self.sort_col
+        sign = -1 if self.sort_desc else 1
+
+        if col == "index":
+            self.filtered.sort(key=lambda r: sign * r[0])
+        elif col == "dim":
+            self.filtered.sort(key=lambda r: (sign * r[2], r[0]))
+        elif col == "dual":
+            self.filtered.sort(key=lambda r: (sign * r[1], r[0]))
+        elif col == "n_max":
+            self.filtered.sort(key=lambda r: (sign * len(r[3]), r[0]))
+        elif col == "n_inc":
+            self.filtered.sort(key=lambda r: (sign * r[4].count("1"), r[0]))
+
+        self.filtered_pos = {rec[0]: pos for pos, rec in enumerate(self.filtered)}
 
     def _total_pages(self) -> int:
         return max(1, (len(self.filtered) + PAGE_SIZE - 1) // PAGE_SIZE)
