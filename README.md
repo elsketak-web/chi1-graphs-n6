@@ -1,6 +1,6 @@
 # ark-conjecture-6-vertices
 
-Exhaustive enumeration and topological analysis of all **163,030** non-trivial monotone-decreasing graph properties on $6$ vertices with Euler characteristic $\chi(\Delta) = 1$, motivated by the **Aanderaa–Rosenberg–Karp (ARK) conjecture**.
+Exhaustive enumeration and structural analysis of all **163,030** non-trivial monotone-decreasing graph properties on $6$ vertices with Euler characteristic $\chi(\Delta) = 1$, motivated by the **Aanderaa–Rosenberg–Karp (ARK) conjecture**.
 
 ## Repository Structure
 
@@ -10,27 +10,27 @@ ark-conjecture-6-vertices/
 │   ├── atlas_order.json            # Canonical index-to-edge-list mapping for the 154 non-trivial 6-vertex graphs
 │   ├── solutions.txt.gz            # All 163,030 properties (χ = 1) stored as 154-bit strings (one per line)
 │   └── solutions_catalog.jsonl.gz  # Enriched property catalog (index, dual_index, dimension, maximal_simplices, bitstring)
-├── GraphAtlasManager.py            # Core atlas manager: subgraph bitmasks, χ calculation, monotonicity, duality
+├── GraphAtlasManager.py            # Core atlas manager: subgraph bitmasks, χ calculation, monotonicity, maximal simplices, duality
 ├── solver.py                       # OR-Tools CP-SAT model enumerating all monotone properties with χ = 1
 ├── naiveGenerator.py               # Baseline enumerator for smaller/validation instances
 ├── seededNaiveGenerator.ipynb      # Notebook for seeded baseline generation experiments
-├── solutionAnalysis.ipynb          # Topological filtering (11 S₆ Lefschetz equations, Alexander duality, homology)
+├── solutionAnalysis.ipynb          # Post-enumeration analysis: Alexander duality pairing, dimension statistics, catalog export
 ├── catalogViewer.py                # Standalone cross-platform Tkinter GUI for browsing and visualizing the catalog
 └── README.md
 ```
 
 ## Setup
 
-Python 3.10+ is recommended. Install the core dependencies for enumeration and analysis:
+Python 3.10+ is recommended. Install the core dependencies for enumeration and graph operations:
 
 ```bash
-pip install networkx ortools numpy
+pip install networkx ortools
 ```
 
-Optional packages for running notebooks and homology verification:
+Optional package for running the Jupyter notebooks:
 
 ```bash
-pip install jupyter gudhi
+pip install jupyter
 ```
 
 > **Note:** `catalogViewer.py` uses only the Python standard library (`tkinter`, `json`, `gzip`, `math`, `pathlib`) and runs on Windows, macOS, and Linux without additional packages.
@@ -53,14 +53,14 @@ Re-run the CP-SAT enumeration over the $154$ non-trivial $6$-vertex graphs ($1$ 
 python solver.py
 ```
 
-`naiveGenerator.py` and `seededNaiveGenerator.ipynb` provide standalone reference/baseline generation routines used to cross-validate solver outputs on smaller instances.
+`naiveGenerator.py` and `seededNaiveGenerator.ipynb` provide standalone reference/baseline generation routines.
 
-### 3. Topological & Algebraic Analysis (`solutionAnalysis.ipynb`)
+### 3. Analyze & Export the Catalog (`solutionAnalysis.ipynb`)
 
-Open `solutionAnalysis.ipynb` to run the post-enumeration pipeline:
-- Verify catalog closure under **Alexander duality** ($\Delta \leftrightarrow \Delta^*$).
-- Filter candidates using the **11 linear Lefschetz fixed-point equations** corresponding to the conjugacy classes of $S_6$ ($\Lambda(\sigma) = 1$).
-- Expand maximal simplices into labeled facets on $E(K_6)$ and check $\mathbb{Q}$-acyclicity via GUDHI / SageMath.
+Open `solutionAnalysis.ipynb` to run the post-enumeration analysis:
+- Verify catalog closure under **Alexander duality** ($\Delta \leftrightarrow \Delta^*$) and pair each property with its dual index.
+- Identify self-dual properties and extract inclusion-maximal simplices and simplicial dimensions.
+- Export the enriched catalog to `data/solutions_catalog.jsonl.gz`.
 
 ## Data Formats
 
