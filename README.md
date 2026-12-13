@@ -1,11 +1,11 @@
-# ark-conjecture-6-vertices
+# chi1-graphs-n6
 
 Exhaustive enumeration and structural analysis of all **163,030** non-trivial monotone-decreasing graph properties on $6$ vertices with Euler characteristic $\chi(\Delta) = 1$, motivated by the **Aanderaa–Rosenberg–Karp (ARK) conjecture**.
 
 ## Repository Structure
 
 ```text
-ark-conjecture-6-vertices/
+chi1-graphs-n6/
 ├── data/
 │   ├── atlas_order.json            # Canonical index-to-edge-list mapping for the 154 non-trivial 6-vertex graphs
 │   ├── solutions.txt.gz            # All 163,030 properties (χ = 1) stored as 154-bit strings (one per line)
