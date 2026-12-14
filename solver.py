@@ -145,15 +145,29 @@ if __name__ == "__main__":
     solver = cp_model.CpSolver()
     solver.parameters.enumerate_all_solutions = True
     solution_collector = SolutionCollector(variables)
+
     print(f"Searching...")
     status = solver.Solve(model, solution_collector)
-
-    found = len(solution_collector.solutions)
     print(f"\nSearch finished.")
+    
     if sanityCheck(atlas_manager, solution_collector.solutions):
         print("Sanity check passed.")
         save_solutions(solution_collector.solutions, "data/solutions.txt.gz")
         atlas_manager.save_graphs("data/atlas_order.json")
     else:
         print("Sanity check failed.")
+
+    resp = solver.response_proto
+    print(f"Wall time:            {solver.wall_time:.2f} s")
+    print(f"User time:            {solver.user_time:.2f} s")
+    print(f"Deterministic time:   {resp.deterministic_time:.2f}")
+    print(f"Branches:             {solver.num_branches:,}")
+    print(f"Conflicts:            {solver.num_conflicts:,}")
+    print(f"Boolean propagations: {resp.num_binary_propagations:,}")
+    print(f"Integer propagations: {resp.num_integer_propagations:,}")
+    print(f"Restarts:             {resp.num_restarts:,}")
+
+    print(model.model_stats())
+    print(solver.response_stats())
+    
         
