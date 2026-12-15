@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# Copyright (c) 2026, Petr Bílek
+# SPDX-License-Identifier: BSD-3-Clause
+# See the LICENSE file in the repository root for full license text.
+
 from __future__ import annotations
 
 import argparse
