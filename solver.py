@@ -1,3 +1,7 @@
+# Copyright (c) 2026, Petr Bílek
+# SPDX-License-Identifier: BSD-3-Clause
+# See the LICENSE file in the repository root for full license text.
+
 from ortools.sat.python import cp_model
 from GraphAtlasManager import GraphAtlasManager
 import networkx as nx
