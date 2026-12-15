@@ -16,6 +16,7 @@ chi1-graphs-n6/
 ├── seededNaiveGenerator.ipynb      # Notebook for seeded baseline generation experiments
 ├── solutionAnalysis.ipynb          # Post-enumeration analysis: Alexander duality pairing, dimension statistics, catalog export
 ├── catalogViewer.py                # Standalone cross-platform Tkinter GUI for browsing and visualizing the catalog
+├── LICENSE                         # BSD 3-Clause License
 └── README.md
 ```
 
@@ -111,3 +112,6 @@ with gzip.open("data/solutions_catalog.jsonl.gz", "rt", encoding="utf-8") as f:
 
 print(f"Loaded {len(graphs)} atlas graphs and {len(catalog):,} properties.")
 ```
+## License
+
+This project and its precomputed datasets are licensed under the BSD 3-Clause License — see the [LICENSE](LICENSE) file for details.
