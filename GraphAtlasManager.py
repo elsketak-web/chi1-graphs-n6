@@ -1,3 +1,7 @@
+# Copyright (c) 2026, Petr Bílek
+# SPDX-License-Identifier: BSD-3-Clause
+# See the LICENSE file in the repository root for full license text.
+
 import networkx as nx
 import math
 from networkx.algorithms import isomorphism

@@ -1,5 +1,8 @@
-from GraphAtlasManager import GraphAtlasManager
+# Copyright (c) 2026, Petr Bílek
+# SPDX-License-Identifier: BSD-3-Clause
+# See the LICENSE file in the repository root for full license text.
 
+from GraphAtlasManager import GraphAtlasManager
 
 def generate_next_prop_layer(properties, atlas_manager: GraphAtlasManager, curr_max):
     i = curr_max + 1
