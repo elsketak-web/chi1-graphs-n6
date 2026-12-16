@@ -93,19 +93,19 @@ class GraphAtlasManager():
                         return False
         return True
 
-    def generate_maximal_simplicies(self, property):
+    def generate_maximal_simplices(self, property):
         # Generates the maximal simplices of a given property.
-        maximal_simplicies = property.copy()
-        for i, included in enumerate(maximal_simplicies):
+        maximal_simplices = property.copy()
+        for i, included in enumerate(maximal_simplices):
             if included != 1:
                 continue
-            for j, ideal in enumerate(maximal_simplicies):
+            for j, ideal in enumerate(maximal_simplices):
                 if ideal != 1:
                         continue
                 if self.isomorph_subgraph_bitmap[i][j] == 1:
-                    maximal_simplicies[j] = 0
-        maximal_simplicies_list = [i for i, included in enumerate(maximal_simplicies) if included == 1]
-        return maximal_simplicies_list
+                    maximal_simplices[j] = 0
+        maximal_simplices_list = [i for i, included in enumerate(maximal_simplices) if included == 1]
+        return maximal_simplices_list
 
     def alexander_dual(self, property):
         # Computes the Alexander dual of a given property.
